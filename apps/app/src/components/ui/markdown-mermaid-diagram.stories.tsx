@@ -14,6 +14,33 @@ const FLOWCHART = `flowchart TD
   C --> E[Push]
   D --> E`;
 
+const ELK_FLOWCHART = `---
+config:
+  layout: elk
+---
+flowchart LR
+  subgraph Client["Client"]
+    UI["Web UI"]
+    CLI["CLI"]
+  end
+  subgraph Core["Control Plane"]
+    API["API Gateway"]
+    Auth["Auth Service"]
+    Queue["Job Queue"]
+  end
+  subgraph Workers["Workers"]
+    W1["Worker A"]
+    W2["Worker B"]
+  end
+  UI --> API
+  CLI --> API
+  API --> Auth
+  API --> Queue
+  Queue --> W1
+  Queue --> W2
+  W1 --> Auth
+  W2 --> Auth`;
+
 const SEQUENCE = `sequenceDiagram
   participant U as User
   participant S as Server
@@ -62,6 +89,17 @@ export function Overview() {
       >
         <div className="w-full max-w-[640px]">
           <MarkdownMermaidDiagram preferredTheme="light" source={FLOWCHART} />
+        </div>
+      </StoryRow>
+      <StoryRow
+        label="flowchart (ELK)"
+        hint="diagram opting into layout: elk via Mermaid frontmatter"
+      >
+        <div className="w-full max-w-[640px]">
+          <MarkdownMermaidDiagram
+            preferredTheme="light"
+            source={ELK_FLOWCHART}
+          />
         </div>
       </StoryRow>
       <StoryRow label="sequence" hint="a second diagram kind">
